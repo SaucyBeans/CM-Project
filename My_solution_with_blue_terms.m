@@ -102,7 +102,7 @@ p=real(ifft(p_hat,[],2));
 %plots
 %plots
 
-%Use first N_x x-points to match u,w size
+
 x_plot=x(1:N_x);
 
 % 1) Contour of vertical velocity w(x,z)
@@ -123,12 +123,12 @@ ylabel('z')
 title('Horizontal velocity u(x,z)')
 set(gca,'YDir','normal')
 
-% 3) Velocity vectors (subsampled for readability)
+% 3) Velocity vectors
 skip_x=4;
 skip_z=2;
 [Xq,Zq]=meshgrid(x_plot(1:skip_x:end),z(1:skip_z:end));
-Uq     =u(1:skip_z:end,1:skip_x:end);
-Wq     =w(1:skip_z:end,1:skip_x:end);
+Uq =u(1:skip_z:end,1:skip_x:end);
+Wq =w(1:skip_z:end,1:skip_x:end);
 
 figure
 quiver(Xq,Zq,Uq,Wq)
@@ -137,5 +137,6 @@ ylabel('z')
 title('Velocity field (u,w)')
 set(gca,'YDir','normal')
 axis tight
+
 
 
