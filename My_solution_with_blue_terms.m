@@ -19,7 +19,7 @@ z_nd =z_col/z_ref;
 z_pow=z_nd.^alpha;    
 v =U_ref*z_pow;
 
-%Finite-difference matrices in z (no spdiags)
+%Finite-difference matrices in z 
 D_1=zeros(N_z,N_z);
 D_2=zeros(N_z,N_z);
 % central differences
@@ -100,9 +100,6 @@ w=real(ifft(w_hat,[],2));
 p=real(ifft(p_hat,[],2));
 
 %plots
-%plots
-
-
 x_plot=x(1:N_x);
 
 % 1) Contour of vertical velocity w(x,z)
@@ -137,6 +134,7 @@ ylabel('z')
 title('Velocity field (u,w)')
 set(gca,'YDir','normal')
 axis tight
+
 
 
 
